@@ -1,0 +1,236 @@
+<!--
+  Name: Kiran Subramani
+  Date: 2025-08-24
+  Assignment: Week 7 Final Project – Good Dog – Responsive
+  Live Preview URL: https://kiran-subramani.github.io/Week-7_Final-Project/
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Schedule an appointment | Good Dog</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Site stylesheet -->
+  <link rel="stylesheet" href="styles/dogstyles07.css">
+
+  <!-- 🔧 Page-specific override: remove hero background image/overlay on schedule page -->
+  <style>
+    .form-page .hero{
+      background: none !important;
+      min-height: auto !important;
+      padding: 28px 16px 10px !important;
+      display: block !important;
+      color: #0f172a !important; /* ensure dark text on light bg */
+      text-shadow: none !important;
+    }
+    .form-page .hero::before,
+    .form-page .hero::after{
+      content: none !important;
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="form-page">
+    <!-- Top bar -->
+    <header class="topbar" aria-label="Header">
+      <div class="wrap">
+        <a href="index.html" aria-label="Back to Good Dog home">← Back to good dog</a>
+      </div>
+    </header>
+
+    <!-- Page header -->
+    <section class="hero" aria-label="Schedule header">
+      <h1 class="brand">Schedule an appointment</h1>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> · Schedule
+      </nav>
+    </section>
+    <!-- Main content -->
+    <main class="wrap" role="main">
+      <!-- LEFT: pitch / info -->
+      <aside class="pitch" aria-label="About your appointment">
+        <h1>Talk with a Good Dog specialist</h1>
+        <p>Pick a time that works for you—no back-and-forth. We’ll confirm by email and text.</p>
+
+        <div class="badges" aria-label="Appointment highlights">
+          <span class="badge">✅ Free consultation</span>
+          <span class="badge">🕓 30–45 minutes</span>
+          <span class="badge">📍 Virtual or in-person</span>
+        </div>
+
+        <div class="hours" aria-label="Office hours">
+          <div class="card"><strong>Mon–Fri</strong><br>9:00 AM – 6:00 PM</div>
+          <div class="card"><strong>Sat</strong><br>10:00 AM – 3:00 PM</div>
+        </div>
+
+        <p style="margin-top:10px">
+          Need help now? Email us at
+          <a href="mailto:hello@gooddog.example">hello@gooddog.example</a>
+        </p>
+      </aside>
+
+      <!-- RIGHT: form card -->
+      <section class="card" aria-label="Booking form">
+        <h2>Book your time</h2>
+        <p id="formHint" class="hint">We’ll never share your info. * Required</p>
+
+        <!-- success banner -->
+        <div class="success" id="successMsg" role="status" aria-live="polite">
+          Thanks! Your appointment request was sent.
+        </div>
+
+        <form id="apptForm" aria-describedby="formHint">
+          <div class="grid">
+            <div class="field">
+              <input class="input" type="text" id="name" name="name" placeholder=" " required>
+              <label class="label" for="name">Full name *</label>
+              <div class="err">Please enter your full name.</div>
+            </div>
+
+            <div class="field">
+              <input class="input" type="email" id="email" name="email" placeholder=" " required>
+              <label class="label" for="email">Email *</label>
+              <div class="err">Enter a valid email address.</div>
+            </div>
+
+            <div class="field">
+              <input class="input" type="tel" id="phone" name="phone" inputmode="tel" placeholder=" " required>
+              <label class="label" for="phone">Phone *</label>
+              <div class="err">Please enter your phone number.</div>
+            </div>
+
+            <div class="field">
+              <select id="service" name="service" class="input" required>
+                <option value="" selected>Please choose a service</option>
+                <option>Adoption guidance</option>
+                <option>Training consult</option>
+                <option>Health &amp; care Q&amp;A</option>
+              </select>
+              <label class="label" for="service">Service *</label>
+              <div class="err">Please choose a service.</div>
+            </div>
+
+            <div class="field">
+              <input class="input" type="date" id="date" name="date" placeholder=" " required>
+              <label class="label" for="date">Preferred date *</label>
+              <div class="err">Pick a valid date.</div>
+            </div>
+
+            <div class="field">
+              <select id="time" name="time" class="input" required>
+                <option value="" selected>Choose a time</option>
+                <option>09:00 AM</option><option>10:00 AM</option>
+                <option>11:00 AM</option><option>02:00 PM</option>
+                <option>03:00 PM</option>
+              </select>
+              <label class="label" for="time">Preferred time *</label>
+              <div class="err">Please choose a time.</div>
+            </div>
+
+            <div class="field">
+              <select id="meeting" name="meeting" class="input" required>
+                <option value="" selected>Select a meeting type</option>
+                <option>Virtual (Google Meet)</option>
+                <option>Phone call</option>
+                <option>In-person</option>
+              </select>
+              <label class="label" for="meeting">Meeting type *</label>
+              <div class="err">Please select a meeting type.</div>
+            </div>
+
+            <div class="field">
+              <select id="contact" name="contact" class="input">
+                <option value="" selected>Email</option>
+                <option>Phone</option>
+                <option>Text</option>
+              </select>
+              <label class="label" for="contact">Preferred contact</label>
+            </div>
+
+            <div class="field" style="grid-column:1/-1">
+              <textarea class="input" id="notes" name="notes" placeholder=" "></textarea>
+              <label class="label" for="notes">Notes (optional)</label>
+            </div>
+
+            <label class="row" style="align-items:center;gap:8px;grid-column:1/-1;font-size:14px;color:#374151">
+              <input type="checkbox" id="consent" name="consent" required>
+              I agree to be contacted about my appointment. *
+            </label>
+
+            <div class="row" style="grid-column:1/-1">
+              <button class="btn" id="submitBtn" type="submit">Request appointment</button>
+              <span class="note">We’ll email a confirmation shortly.</span>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="foot">© Good Dog</footer>
+  </div>
+  
+
+  <script>
+    // ===== Form enhancements: min date, validation styling, success banner =====
+    (function(){
+      const form = document.getElementById('apptForm');
+      const success = document.getElementById('successMsg');
+      const submitBtn = document.getElementById('submitBtn');
+      const dateInput = document.getElementById('date');
+
+      // Set date minimum to today (local)
+      try {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth()+1).padStart(2,'0');
+        const dd = String(today.getDate()).padStart(2,'0');
+        dateInput.min = `${yyyy}-${mm}-${dd}`;
+      } catch(e){ /* no-op */ }
+
+      function markInvalid(field, on){
+        const wrap = field.closest('.field');
+        if(!wrap) return;
+        wrap.classList.toggle('is-invalid', !!on);
+      }
+
+      form.addEventListener('input', (e)=>{
+        if(e.target.matches('input, select, textarea')) markInvalid(e.target, false);
+      });
+      form.addEventListener('change', (e)=>{
+        if(e.target.matches('input, select')) markInvalid(e.target, false);
+      });
+
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const fields = Array.from(form.querySelectorAll('input, select, textarea'));
+        let firstInvalid = null;
+        fields.forEach(el=>{
+          if(!el.checkValidity()){
+            markInvalid(el, true);
+            if(!firstInvalid) firstInvalid = el;
+          }
+        });
+        if(firstInvalid){ firstInvalid.focus(); return; }
+
+        submitBtn.disabled = true;
+        setTimeout(()=>{
+          success.classList.add('show');
+          form.reset();
+          submitBtn.disabled = false;
+          form.querySelectorAll('.field').forEach(f=>f.classList.remove('is-invalid'));
+          success.scrollIntoView({ behavior:'smooth', block:'center' });
+        }, 400);
+      });
+    })();
+  </script>
+</body>
+</html>
